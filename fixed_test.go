@@ -179,12 +179,12 @@ func TestDecodeFixedRejections(t *testing.T) {
 		"",
 		strings.Repeat("1", 31),
 		strings.Repeat("z", 45),
-		strings.Repeat("z", 44),             // > 2^256 - 1
-		strings.Repeat("1", 33),             // 33 zero bytes
-		"1" + strings.Repeat("z", 43),       // 1 zero byte + > 2^248 - 1
-		strings.Repeat("2", 32),             // decodes to 23 bytes, not 32!
-		strings.Repeat("1", 31) + "O",       // invalid char at index 31
-		strings.Repeat("1", 32) + "O",       // invalid char at index 32
+		strings.Repeat("z", 44),       // > 2^256 - 1
+		strings.Repeat("1", 33),       // 33 zero bytes
+		"1" + strings.Repeat("z", 43), // 1 zero byte + > 2^248 - 1
+		strings.Repeat("2", 32),       // decodes to 23 bytes, not 32!
+		strings.Repeat("1", 31) + "O", // invalid char at index 31
+		strings.Repeat("1", 32) + "O", // invalid char at index 32
 	}
 	for _, c := range bad32 {
 		if _, err := Decode32(c); err == nil {
